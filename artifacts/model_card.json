@@ -1,0 +1,54 @@
+{
+ "model_name": "TF-IDF + logistic regression",
+ "threshold": 0.43000000000000005,
+ "n_train": 163124,
+ "n_games": 121,
+ "test_macro_f1": 0.8758935882400455,
+ "test_auroc": 0.960864877854926,
+ "candidates": [
+  {
+   "model": "Majority class",
+   "macro F1 (unseen games)": 0.449,
+   "AUROC (unseen games)": 0.5,
+   "macro F1 (seen games)": 0.434,
+   "ms per 1k reviews (CPU)": 0.0,
+   "size (MB)": 0.0
+  },
+  {
+   "model": "TF-IDF + logistic regression",
+   "macro F1 (unseen games)": 0.876,
+   "AUROC (unseen games)": 0.961,
+   "macro F1 (seen games)": 0.893,
+   "ms per 1k reviews (CPU)": 1.404,
+   "size (MB)": 5.647
+  },
+  {
+   "model": "TF-IDF + linear SVM (calibrated)",
+   "macro F1 (unseen games)": 0.876,
+   "AUROC (unseen games)": 0.96,
+   "macro F1 (seen games)": 0.893,
+   "ms per 1k reviews (CPU)": 4.249,
+   "size (MB)": 8.414
+  },
+  {
+   "model": "LightGBM (TF-IDF)",
+   "macro F1 (unseen games)": 0.868,
+   "AUROC (unseen games)": 0.955,
+   "macro F1 (seen games)": 0.885,
+   "ms per 1k reviews (CPU)": 55.442,
+   "size (MB)": 2.291
+  },
+  {
+   "model": "LightGBM (TF-IDF + metadata)",
+   "macro F1 (unseen games)": 0.871,
+   "AUROC (unseen games)": 0.957,
+   "macro F1 (seen games)": 0.886,
+   "ms per 1k reviews (CPU)": 54.483,
+   "size (MB)": 2.081
+  }
+ ],
+ "description_md": "SteamSense predicts whether the author of a Steam review recommended the game, from the review text alone. The deployed model is **TF-IDF + logistic regression**, trained on 163,124 reviews of 101 games and evaluated on 56,255 reviews of 20 games it never saw during training (macro F1 0.876, AUROC 0.961).",
+ "choice_md": "\u27e8choice_md: one paragraph on why this model was deployed rather than the others \u2013 filled from Section 6\u27e9",
+ "data_md": "343,751 English reviews of 121 games collected by us from Steam's public Web API (October 2010 to December 2026), two samples per game (newest and most helpful), 77.4% positive. Duplicates and spam bursts removed; no Kaggle or third-party datasets.",
+ "limitations_md": "- English only.\n- Trained on game reviews: scoring other text (news, forum posts) is out of distribution.\n- Sarcasm and mixed reviews are the main error source; the confidence score is calibrated but not perfect.\n- Aspect tags use a keyword lexicon, so unusual phrasing is missed.\n- Dashboard data is a snapshot from collection day."
+}
