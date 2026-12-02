@@ -1,10 +1,10 @@
 {
  "model_name": "TF-IDF + logistic regression",
- "threshold": 0.43000000000000005,
+ "threshold": 0.41000000000000003,
  "n_train": 163124,
  "n_games": 121,
- "test_macro_f1": 0.8758935882400455,
- "test_auroc": 0.960864877854926,
+ "test_macro_f1": 0.8770373338247575,
+ "test_auroc": 0.9611485404455951,
  "candidates": [
   {
    "model": "Majority class",
@@ -16,39 +16,47 @@
   },
   {
    "model": "TF-IDF + logistic regression",
-   "macro F1 (unseen games)": 0.876,
+   "macro F1 (unseen games)": 0.877,
    "AUROC (unseen games)": 0.961,
-   "macro F1 (seen games)": 0.893,
-   "ms per 1k reviews (CPU)": 1.404,
-   "size (MB)": 5.647
+   "macro F1 (seen games)": 0.892,
+   "ms per 1k reviews (CPU)": 9.912,
+   "size (MB)": 7.235
   },
   {
    "model": "TF-IDF + linear SVM (calibrated)",
    "macro F1 (unseen games)": 0.876,
    "AUROC (unseen games)": 0.96,
    "macro F1 (seen games)": 0.893,
-   "ms per 1k reviews (CPU)": 4.249,
-   "size (MB)": 8.414
+   "ms per 1k reviews (CPU)": 6.595,
+   "size (MB)": 8.505
   },
   {
    "model": "LightGBM (TF-IDF)",
    "macro F1 (unseen games)": 0.868,
    "AUROC (unseen games)": 0.955,
    "macro F1 (seen games)": 0.885,
-   "ms per 1k reviews (CPU)": 55.442,
-   "size (MB)": 2.291
+   "ms per 1k reviews (CPU)": 125.69,
+   "size (MB)": 2.358
   },
   {
    "model": "LightGBM (TF-IDF + metadata)",
    "macro F1 (unseen games)": 0.871,
    "AUROC (unseen games)": 0.957,
    "macro F1 (seen games)": 0.886,
-   "ms per 1k reviews (CPU)": 54.483,
-   "size (MB)": 2.081
+   "ms per 1k reviews (CPU)": 131.485,
+   "size (MB)": 2.142
+  },
+  {
+   "model": "DistilBERT (fine-tuned)",
+   "macro F1 (unseen games)": 0.897,
+   "AUROC (unseen games)": 0.971,
+   "macro F1 (seen games)": 0.905,
+   "ms per 1k reviews (CPU)": 2504.807,
+   "size (MB)": 267.82
   }
  ],
- "description_md": "SteamSense predicts whether the author of a Steam review recommended the game, from the review text alone. The deployed model is **TF-IDF + logistic regression**, trained on 163,124 reviews of 101 games and evaluated on 56,255 reviews of 20 games it never saw during training (macro F1 0.876, AUROC 0.961).",
- "choice_md": "**Why this model?** TF-IDF + logistic regression has the best macro F1 on unseen games among the candidates that fit the free hosting platform (artefact under 100 MB, under 50 ms per review on CPU). It ties the calibrated linear SVM (0.876 vs 0.876) while being smaller (5.6 MB vs 8.4 MB) and three times faster, and it outputs probabilities natively, so the confidence shown above needs no calibration wrapper. LightGBM is half a point behind and forty times slower, and its one advantage, metadata, is not available for pasted text. DistilBERT, fine-tuned end to end, is compared in the project notebook; its ~268 MB artefact and CPU latency rule it out on a free host. The decision threshold (0.43) was tuned on validation data for macro F1.",
+ "description_md": "SteamSense predicts whether the author of a Steam review recommended the game, from the review text alone. The deployed model is **TF-IDF + logistic regression**, trained on 163,124 reviews of 101 games and evaluated on 56,255 reviews of 20 games it never saw during training (macro F1 0.877, AUROC 0.961).",
+ "choice_md": "**Why this model?** TF-IDF + logistic regression has the best macro F1 on unseen games among the candidates that fit the free hosting platform (artefact under 100 MB, under 50 ms per review on CPU). The best model overall was DistilBERT (fine-tuned) (0.897 vs 0.877 macro F1); the deployed model is 7.2 MB and scores a thousand reviews in 9.9 ms. Its probabilities are used directly for the confidence display, with the decision threshold (0.41) tuned on validation data for macro F1.",
  "data_md": "343,751 English reviews of 121 games collected by us from Steam's public Web API (October 2010 to December 2026), two samples per game (newest and most helpful), 77.4% positive. Duplicates and spam bursts removed; no Kaggle or third-party datasets.",
  "limitations_md": "- English only.\n- Trained on game reviews: scoring other text (news, forum posts) is out of distribution.\n- Sarcasm and mixed reviews are the main error source; the confidence score is calibrated but not perfect.\n- Aspect tags use a keyword lexicon, so unusual phrasing is missed.\n- Dashboard data is a snapshot from collection day."
 }
